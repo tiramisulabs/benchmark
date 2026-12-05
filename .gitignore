@@ -128,3 +128,9 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Local benchmark capture & TLS artifacts (never commit traces or tokens)
+traces/
+certs/
+.token
+harness/discord-bench

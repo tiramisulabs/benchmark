@@ -1,64 +1,56 @@
-import { ClusterClient } from 'detritus-client';
 import 'dotenv/config';
+import { ClusterClient } from 'detritus-client';
+import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
-const [, , intents] = process.argv;
-console.log('Connecting with', intents);
+const cfg = readWorkerConfig();
+const parity = cfg.cacheProfile === 'parity';
+emitMemoryUsage(cfg.workerId, 0);
 
-sendMemoryUsage();
-
-const token = process.env.TOKEN;
-if (!token) {
-    console.error('No token provided');
-    process.exit(1);
-}
-
-const client = new ClusterClient(
-    token,
-    {
-        gateway: {
-            intents: Number(intents)
-        },
-        shardCount: 32,
-        cache: {
-            guilds: true,
-            applications: false,
-            channels: false,
-            connectedAccounts: false,
-            emojis: false,
-            interactions: false,
-            members: false,
-            messages: false,
-            notes: false,
-            presences: false,
-            relationships: false,
-            roles: false,
-            sessions: false,
-            stageInstances: false,
-            stickers: false,
-            typings: false,
-            users: false,
-            voiceCalls: false,
-            voiceConnections: false,
-            voiceStates: false
-        }
+const client = new ClusterClient(cfg.token, {
+    gateway: {
+        intents: cfg.intents,
+        compress: false
+    },
+    shardCount: cfg.totalShards,
+    shards: [cfg.shardStart, cfg.shardEnd - 1],
+    cache: {
+        guilds: true,
+        channels: parity,
+        roles: parity,
+        applicationCommandPermissions: false,
+        applicationEmojis: false,
+        applications: false,
+        autoModerationRules: false,
+        connectedAccounts: false,
+        emojis: false,
+        guildScheduledEvents: false,
+        interactions: false,
+        members: false,
+        messages: false,
+        presences: false,
+        relationships: false,
+        sessions: false,
+        soundboardSounds: false,
+        stageInstances: false,
+        stickers: false,
+        typings: false,
+        users: false,
+        voiceCalls: false,
+        voiceConnections: false,
+        voiceStates: false
     }
-);
+});
+
+client.on('warn', () => {
+    //
+});
 
 void client.run();
 
 setInterval(() => {
-    sendMemoryUsage();
-    for (const [, i] of client.shards) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-        [...i.guilds.toArray()];
+    let totalGuilds = 0;
+    for (const [, shard] of client.shards) {
+        totalGuilds += shard.guilds.size;
     }
+    emitMemoryUsage(cfg.workerId, totalGuilds);
 }, 5e3);
-
-function sendMemoryUsage() {
-    const usage = process.memoryUsage();
-    console.log({
-        heapUsed: usage.heapUsed,
-        rss: usage.rss,
-        heapTotal: usage.heapTotal
-    });
-}
