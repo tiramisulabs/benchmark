@@ -71,7 +71,9 @@ Every client retains the same entities that `discord.js` cannot disable (~281k g
 - **Cache profiles:**
   - **`minimal` (default):** Guilds only across Seyfert, Eris (clears guild sub-caches and sets `.limit = 0` on `guildCreate` / `ready`), and Oceanic. `discord.js` does not allow disabling `GuildChannelManager` (~10.8M channels) or `RoleManager` (~10.1M roles), which is the main driver of its 23–27 GB footprint.
   - **`parity` (`CACHE_PROFILE=parity`):** Guilds + channels + roles + permission overwrites enabled on all four clients. Seyfert stores raw entries in `MemoryAdapter` (plus relationship sets) and reads via `valuesRaw()` rather than eagerly hydrating class instances. On Bun's JavaScriptCore, non-heap allocator overhead adds ~8 GB over `heapUsed` for Seyfert's 21M+ plain-object entries, while on V8/Node.js Seyfert finishes lowest at 17.18 GB.
-- **Library selection:** `detritus-client@0.16.3` (unmaintained since 2021) is excluded because its structure whitelists silently drop post-2021 Discord fields and fall back to a 4-field `ChannelBase` (discarding permission overwrites and channel metadata) on forum and media channels, making parity comparisons unfair.
+- **Excluded libraries:**
+  - **`discordeno`:** Does not ship a built-in cache by default (requires an external cache plugin or custom proxy), so there is no comparable out-of-the-box gateway cache footprint to measure.
+  - **`detritus-client@0.16.3`:** Unmaintained since 2021; its structure whitelists silently drop post-2021 Discord fields and fall back to a 4-field `ChannelBase` (discarding permission overwrites and channel metadata) on forum and media channels, making parity comparisons unfair.
 - **Transport compression:** All 4 clients negotiated `compress: none`. Production Discord connections typically enable `zlib-stream` or `zstd-stream`, which adds per-shard inflate state and CPU.
 - **Scope:** Boot spans 18 waves (`2 workers = 16 shards` every `5s`, matching `max_concurrency=16`) followed by 10 minutes of steady-state replay (`~67k` post-boot events) with zero REST calls and zero forced reconnects.
 
