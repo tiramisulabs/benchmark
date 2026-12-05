@@ -75,7 +75,10 @@ const runtime: 'bun' | 'deno' | 'node' = typeof Bun !== 'undefined'
 
 const resultsDir = join(process.cwd(), 'results', runtime);
 mkdirSync(resultsDir, { recursive: true });
-const tag = `${library}-${totalShards}s-${shardsPerWorker}spw`;
+const cacheProfile = process.env.CACHE_PROFILE === "parity" ? "parity" : "minimal";
+const tag = cacheProfile === "parity"
+    ? `${library}-${totalShards}s-${shardsPerWorker}spw-parity`
+    : `${library}-${totalShards}s-${shardsPerWorker}spw`;
 const jsonlPath = join(resultsDir, `${tag}.jsonl`);
 const summaryPath = join(resultsDir, `${tag}.summary.json`);
 const outStream = createWriteStream(jsonlPath);
@@ -291,6 +294,7 @@ async function shutdown(reason: string): Promise<void> {
 
     const summary = {
         library,
+        cacheProfile,
         runtime,
         execPath: process.execPath,
         totalShards,

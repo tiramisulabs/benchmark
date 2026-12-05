@@ -4,6 +4,7 @@ import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
 const cfg = readWorkerConfig();
 process.env.TOKEN = cfg.token;
+const parity = cfg.cacheProfile === 'parity';
 
 emitMemoryUsage(cfg.workerId, 0);
 
@@ -18,14 +19,14 @@ const client = new Client({
 client.setServices({
     cache: {
         disabledCache: {
-            channels: true,
-            overwrites: true,
+            channels: !parity,
+            overwrites: !parity,
+            roles: !parity,
             bans: true,
             emojis: true,
             members: true,
             messages: true,
             presences: true,
-            roles: true,
             stageInstances: true,
             stickers: true,
             users: true,

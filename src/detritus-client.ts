@@ -3,6 +3,7 @@ import { ClusterClient } from 'detritus-client';
 import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
 const cfg = readWorkerConfig();
+const parity = cfg.cacheProfile === 'parity';
 emitMemoryUsage(cfg.workerId, 0);
 
 const client = new ClusterClient(cfg.token, {
@@ -14,8 +15,9 @@ const client = new ClusterClient(cfg.token, {
     shards: [cfg.shardStart, cfg.shardEnd - 1],
     cache: {
         guilds: true,
+        channels: parity,
+        roles: parity,
         applications: false,
-        channels: false,
         connectedAccounts: false,
         emojis: false,
         interactions: false,
@@ -24,7 +26,6 @@ const client = new ClusterClient(cfg.token, {
         notes: false,
         presences: false,
         relationships: false,
-        roles: false,
         sessions: false,
         stageInstances: false,
         stickers: false,

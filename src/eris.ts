@@ -3,6 +3,7 @@ import { Client, type Guild } from 'eris';
 import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
 const cfg = readWorkerConfig();
+const parity = cfg.cacheProfile === 'parity';
 emitMemoryUsage(cfg.workerId, 0);
 
 const client = new Client(`Bot ${cfg.token}`, {
@@ -13,7 +14,6 @@ const client = new Client(`Bot ${cfg.token}`, {
     messageLimit: 0
 });
 
-// client.guilds.limit = 0;
 client.privateChannels.limit = 0;
 client.unavailableGuilds.limit = 0;
 client.users.limit = 0;
@@ -21,20 +21,23 @@ client.voiceConnections.limit = 0;
 
 function trimGuild(guild: Guild): void {
     guild.voiceStates.clear();
-    guild.channels.clear();
     guild.threads.clear();
     guild.members.clear();
     guild.events.clear();
     guild.stageInstances.clear();
-    guild.roles.clear();
 
     guild.voiceStates.limit = 0;
-    guild.channels.limit = 0;
     guild.threads.limit = 0;
     guild.members.limit = 0;
     guild.events.limit = 0;
     guild.stageInstances.limit = 0;
-    guild.roles.limit = 0;
+
+    if (!parity) {
+        guild.channels.clear();
+        guild.roles.clear();
+        guild.channels.limit = 0;
+        guild.roles.limit = 0;
+    }
 }
 
 client.on('guildCreate', trimGuild);

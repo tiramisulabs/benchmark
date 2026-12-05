@@ -3,6 +3,7 @@ import { Client } from 'oceanic.js';
 import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
 const cfg = readWorkerConfig();
+const parity = cfg.cacheProfile === 'parity';
 emitMemoryUsage(cfg.workerId, 0);
 
 const client = new Client({
@@ -18,16 +19,14 @@ const client = new Client({
         messages: 0,
         auditLogEntries: 0,
         autoModerationRules: 0,
-        channels: 0,
+        ...(parity ? {} : { channels: 0, roles: 0 }),
         emojis: 0,
         groupChannels: 0,
-        // guilds: 0,
         guildThreads: 0,
         integrations: 0,
         invites: 0,
         members: 0,
         privateChannels: 0,
-        roles: 0,
         scheduledEvents: 0,
         stageInstances: 0,
         stickers: 0,
