@@ -1,14 +1,17 @@
+import 'dotenv/config';
 import { MemoryAdapter, Client } from 'seyfert';
-const [, , intents] = process.argv;
+import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
-console.log('Connecting with', intents);
+const cfg = readWorkerConfig();
+process.env.TOKEN = cfg.token;
 
-sendMemoryUsage();
+emitMemoryUsage(cfg.workerId, 0);
 
 const client = new Client({
     shards: {
-        start: 0,
-        end: 32
+        start: cfg.shardStart,
+        end: cfg.shardEnd,
+        total: cfg.totalShards
     }
 });
 
@@ -37,21 +40,11 @@ client.setServices({
 
 void client.start({
     connection: {
-        intents: Number(intents)
+        intents: cfg.intents
     }
 });
 
 setInterval(() => {
-    sendMemoryUsage();
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    [...client.cache.guilds!.valuesRaw()];
+    const guilds = [...(client.cache.guilds?.valuesRaw() ?? [])];
+    emitMemoryUsage(cfg.workerId, guilds.length);
 }, 5e3);
-
-function sendMemoryUsage() {
-    const usage = process.memoryUsage();
-    console.log({
-        heapUsed: usage.heapUsed,
-        rss: usage.rss,
-        heapTotal: usage.heapTotal
-    });
-}

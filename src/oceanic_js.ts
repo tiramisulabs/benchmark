@@ -1,24 +1,18 @@
 import 'dotenv/config';
 import { Client } from 'oceanic.js';
+import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
-const [, , intents] = process.argv;
-console.log('Connecting with', intents);
-
-sendMemoryUsage();
-
-const token = process.env.TOKEN;
-if (!token) {
-    console.error('No token provided');
-    process.exit(1);
-}
+const cfg = readWorkerConfig();
+emitMemoryUsage(cfg.workerId, 0);
 
 const client = new Client({
-    auth: `Bot ${token}`,
+    auth: `Bot ${cfg.token}`,
     disableCache: false,
     gateway: {
-        intents: Number(intents),
-        firstShardID: 0,
-        lastShardID: 32
+        intents: cfg.intents,
+        firstShardID: cfg.shardStart,
+        lastShardID: cfg.shardEnd - 1,
+        maxShards: cfg.totalShards
     },
     collectionLimits: {
         messages: 0,
@@ -44,23 +38,13 @@ const client = new Client({
     }
 });
 
-void client.connect();
-
 client.on('error', () => {
     //
 });
 
-setInterval(() => {
-    sendMemoryUsage();
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    [...client.guilds.values()];
-}, 5e3);
+void client.connect();
 
-function sendMemoryUsage() {
-    const usage = process.memoryUsage();
-    console.log({
-        heapUsed: usage.heapUsed,
-        rss: usage.rss,
-        heapTotal: usage.heapTotal
-    });
-}
+setInterval(() => {
+    const guilds = [...client.guilds.values()];
+    emitMemoryUsage(cfg.workerId, guilds.length);
+}, 5e3);

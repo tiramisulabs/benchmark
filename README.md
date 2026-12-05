@@ -1,4 +1,79 @@
-## Seyfert Benchmark
-https://seyfert.dev/benchmarks
+# Seyfert 288-Shard Benchmark
 
-benchmark with 32 shards instead of 3, to see how well the libraries scale WIP.
+Deterministic record-and-replay benchmark comparing **Seyfert**, **Detritus**, **Eris**, **Oceanic**, and **discord.js** under the exact same 288-shard, 281,374-guild production Discord Gateway capture across 36 workers (8 shards/worker) on **Node.js 22.23.5** and **Bun 1.4.5**.
+
+Live charts: https://seyfert.dev/benchmark
+
+## Why Record & Replay?
+
+Running 288 live shards sequentially against Discord introduces minute-to-minute traffic variance, Cloudflare edge jitter, reconnect noise, and `IDENTIFY` session limits.
+
+Instead, [`harness/`](./harness) is a standalone Go Discord Gateway v10 recorder and mock replayer:
+
+1. **`discord-bench record`** connects to all 288 shards once (respecting `max_concurrency=16` buckets and handling `zlib-stream`, heartbeats, and `RESUME`), writing one binary trace file per shard (`shards/shard-000.bin` .. `shard-287.bin`).
+2. **`discord-bench replay`** serves both the Discord REST boot endpoints (`/api/v*/gateway/bot`, `/users/@me`, `/applications/@me`) and a full Gateway v10 WebSocket state machine (`OP 10 HELLO`, `OP 2 IDENTIFY`, `OP 1/11 HEARTBEAT`, `OP 6 RESUME`, `OP 7 RECONNECT`, `OP 9 INVALID_SESSION`, optional `zlib-stream`/`zstd-stream`) over local HTTPS/WSS (`discord.com` + `gateway.discord.gg` via local CA).
+3. Every library runs in complete isolation against the exact same **349,040 events (8.56 GB uncompressed, base-2)**, in the exact same order, with identical timing.
+
+*(Raw guild traces and bot tokens are never committed to this repository; only the harness source, runner, and aggregate numeric telemetry under [`results/`](./results) are published.)*
+
+## Results (288 shards, 36 workers × 8, 281,374 guilds)
+
+Hardware: Hetzner AX baremetal — AMD Ryzen 7 PRO 8700GE (8c/16t), 64 GB RAM, Ubuntu 24.04.5 LTS.  
+Isolation: Go replayer pinned to cores `0–3`; benchmarked client (36 workers) pinned to cores `4–15`.  
+All 10 runs completed `288/288` shards, `281,374` guilds cached, `349,040` events, `0` crashes, `0` resumes, `0` zombie timeouts, `0` unexpected REST calls, and `compress: none`.
+
+### Node.js 22.23.5
+
+| Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Seyfert** `6.0.0` | **2.04 GB** | 3.85 GB | **0.99 GB** | 2.37 GB | **101.0%** | **12.3 ms** | 1.00× |
+| **Detritus** `0.16.3` | 2.40 GB | 4.11 GB | 1.35 GB | 2.98 GB | 114.2% | 22.5 ms | 1.18× |
+| **Eris** `0.18.0` | 4.02 GB | 5.73 GB | 2.98 GB | 4.32 GB | 135.4% | 67.0 ms | 1.97× |
+| **Oceanic** `1.15.0` | 4.64 GB | 6.54 GB | 3.53 GB | 4.90 GB | 161.4% | 93.0 ms | 2.27× |
+| **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | **11.45×** |
+
+### Bun 1.4.5
+
+| Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Seyfert** `6.0.0` | **1.92 GB** | 3.40 GB | **765 MB** | 1.96 GB | 76.4% | **1.02 ms** | 1.00× |
+| **Detritus** `0.16.3` | 2.06 GB | 3.57 GB | 898 MB | 2.11 GB | **75.0%** | 1.23 ms | 1.07× |
+| **Oceanic** `1.15.0` | 5.02 GB | 6.58 GB | 2.50 GB | 5.08 GB | 136.4% | 8.27 ms | 2.61× |
+| **Eris** `0.18.0` | 5.27 GB | 6.78 GB | 2.66 GB | 5.34 GB | 112.7% | 3.96 ms | 2.75× |
+| **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.12 ms | **13.94×** |
+
+## Methodology Notes & Caveats
+
+- **Units:** All memory figures use base-2 (`1 GB = 1024 MB`, `1 MB = 1024² bytes`). **PSS** (Proportional Set Size from `/proc/<pid>/smaps_rollup`) measures real physical RAM across all 36 worker processes without counting the shared Node/Bun binary 36 times; **RSS** is the unadjusted sum across processes.
+- **Intents:** `53608191` — all standard Gateway v10 intents plus `GUILD_MEMBERS` and `MESSAGE_CONTENT` (excluding `GUILD_PRESENCES`).
+- **Cache parity:** Every client is configured to cache **guilds only** (all other caches disabled where the library supports it):
+  - `discord.js` does not allow disabling `GuildChannelManager` (~10.8M channels in this capture) or `RoleManager` (~10.1M roles), which is the primary driver of its 23–27 GB footprint.
+  - `Seyfert` stores raw guild entries in `MemoryAdapter` and reads them with `valuesRaw()` rather than eagerly hydrating class instances.
+  - `Eris` clears guild sub-caches (`channels`, `roles`, `members`, `threads`, `voiceStates`, `events`, `stageInstances`) and sets their `.limit = 0` on `guildCreate` and `ready`.
+- **Transport compression:** All 5 clients negotiated `compress: none` (explicitly setting `compress: false` on Detritus to match the defaults of the other four). Production Discord connections typically enable `zlib-stream` or `zstd-stream`, which adds per-shard inflate state and CPU.
+- **Scope:** Boot spans 18 waves (`2 workers = 16 shards` every `5s`, matching `max_concurrency=16`) followed by 10 minutes of steady-state replay (`~67k` post-boot events) with zero REST calls and zero forced reconnects.
+
+## Running It Yourself
+
+```bash
+# 1. Build the Go harness and run its protocol/compression tests
+cd harness
+go test -v ./...
+go build -o discord-bench ./cmd/discord-bench
+cd ..
+
+# 2. Record a trace from your own bot token (never commit traces/ or .token)
+DISCORD_TOKEN="..." ./harness/discord-bench record \
+  --out ./traces/my-trace \
+  --shards 288 \
+  --duration 10m
+
+# 3. Install JS dependencies and compile benchmark adapters
+bun install
+npx tsc
+
+# 4. Run a library benchmark on Linux (requires root for temporary /etc/hosts + port 443)
+chmod +x ./run-bench.sh
+./run-bench.sh node seyfert 288 8 ./traces/my-trace
+./run-bench.sh bun seyfert 288 8 ./traces/my-trace
+```
