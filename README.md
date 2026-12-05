@@ -1,6 +1,6 @@
 # Seyfert 288-Shard Benchmark
 
-Deterministic record-and-replay benchmark comparing **Seyfert**, **Eris**, **Oceanic**, and **discord.js** under the exact same 288-shard, 281,374-guild production Discord Gateway capture across 36 workers (8 shards/worker) on **Node.js 22.23.5** and **Bun 1.4.5** — measured in both **Minimal** (guilds-only) and **Same Cache / Parity** (`guilds + channels + roles + overwrites`) configurations.
+Deterministic record-and-replay benchmark comparing **Seyfert**, **Detritus**, **Eris**, **Oceanic**, and **discord.js** under the exact same 288-shard, 281,374-guild production Discord Gateway capture across 36 workers (8 shards/worker) on **Node.js 22.23.5** and **Bun 1.4.5** — measured in both **Minimal** (guilds-only) and **Same Cache / Parity** (`guilds + channels + roles + overwrites`) configurations.
 
 Live charts: https://seyfert.dev/benchmark
 
@@ -20,7 +20,7 @@ Instead, [`harness/`](./harness) is a standalone Go Discord Gateway v10 recorder
 
 Hardware: Hetzner AX baremetal — AMD Ryzen 7 PRO 8700GE (8c/16t), 64 GB RAM, Ubuntu 24.04.5 LTS.  
 Isolation: Go replayer pinned to cores `0–3`; benchmarked client (36 workers) pinned to cores `4–15`.  
-All 14 runs (8 minimal + 6 parity; `discord.js` is identical in both profiles because channels and roles are mandatory) completed `288/288` shards, `281,374` guilds cached, `349,040` events, `0` crashes, `0` resumes, `0` zombie timeouts, `0` unexpected REST calls, and `compress: none`.
+All 18 runs (10 minimal + 8 parity; `discord.js` is identical in both profiles because channels and roles are mandatory) completed `288/288` shards, `281,374` guilds cached, `349,040` events, `0` crashes, `0` resumes, `0` zombie timeouts, `0` unexpected REST calls, and `compress: none`.
 
 ### Minimal Cache (guilds only where supported)
 
@@ -29,6 +29,7 @@ All 14 runs (8 minimal + 6 parity; `discord.js` is identical in both profiles be
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Seyfert** `6.1.0` | **2.05 GB** | **3.86 GB** | **997 MB** | **2.32 GB** | **95.8%** | **12.3 ms** | 1.00× |
+| **Detritus** `1.0.0-rc.1` | 3.25 GB | 5.10 GB | 1.94 GB | 3.99 GB | 115.4% | 67.8 ms | 1.58× |
 | **Eris** `0.18.0` | 4.02 GB | 5.73 GB | 2.98 GB | 4.32 GB | 135.4% | 67.0 ms | 1.96× |
 | **Oceanic** `1.15.0` | 4.64 GB | 6.54 GB | 3.53 GB | 4.90 GB | 161.4% | 93.0 ms | 2.26× |
 | **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | **11.39×** |
@@ -38,6 +39,7 @@ All 14 runs (8 minimal + 6 parity; `discord.js` is identical in both profiles be
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Seyfert** `6.1.0` | **1.84 GB** | **3.31 GB** | **737 MB** | **1.89 GB** | **69.9%** | **1.05 ms** | 1.00× |
+| **Detritus** `1.0.0-rc.1` | 2.48 GB | 4.05 GB | 1.19 GB | 2.55 GB | 75.2% | 2.12 ms | 1.35× |
 | **Oceanic** `1.15.0` | 5.02 GB | 6.59 GB | 2.50 GB | 5.08 GB | 136.4% | 8.27 ms | 2.73× |
 | **Eris** `0.18.0` | 5.27 GB | 6.78 GB | 2.66 GB | 5.34 GB | 112.7% | 3.96 ms | 2.87× |
 | **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.1 ms | **14.56×** |
@@ -52,6 +54,7 @@ Every client retains the same entities that `discord.js` cannot disable (~281k g
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Seyfert** `6.1.0` | **14.57 GB** | **16.38 GB** | **13.22 GB** | **14.75 GB** | **202.0%** | **44.9 ms** | 1.00× |
 | **Eris** `0.18.0` | 17.32 GB | 19.03 GB | 16.01 GB | 17.51 GB | 213.0% | 78.5 ms | 1.19× |
+| **Detritus** `1.0.0-rc.1` | 18.99 GB | 20.84 GB | 14.31 GB | 19.65 GB | 273.8% | 191.9 ms | 1.30× |
 | **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | 1.60× |
 | **Oceanic** `1.15.0` | 24.30 GB | 26.20 GB | 22.69 GB | 24.48 GB | 272.2% | 161.7 ms | 1.67× |
 
@@ -59,7 +62,8 @@ Every client retains the same entities that `discord.js` cannot disable (~281k g
 
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Seyfert** `6.1.0` | **15.47 GB** | **16.95 GB** | **11.66 GB** | **15.54 GB** | **158.5%** | **7.32 ms** | 1.00× |
+| **Seyfert** `6.1.0` | **15.47 GB** | **16.95 GB** | **11.66 GB** | **15.54 GB** | **158.5%** | 7.32 ms | 1.00× |
+| **Detritus** `1.0.0-rc.1` | 20.79 GB | 22.36 GB | 15.98 GB | 20.92 GB | 172.3% | **5.99 ms** | 1.34× |
 | **Eris** `0.18.0` | 22.12 GB | 23.63 GB | 16.15 GB | 22.17 GB | 166.1% | 7.91 ms | 1.43× |
 | **Oceanic** `1.15.0` | 26.19 GB | 27.77 GB | 20.53 GB | 26.23 GB | 204.1% | 11.3 ms | 1.69× |
 | **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.1 ms | 1.73× |
@@ -69,12 +73,11 @@ Every client retains the same entities that `discord.js` cannot disable (~281k g
 - **Units:** All memory figures use base-2 (`1 GB = 1024 MB`, `1 MB = 1024² bytes`). **PSS** (Proportional Set Size from `/proc/<pid>/smaps_rollup`) measures real physical RAM across all 36 worker processes without counting the shared Node/Bun binary 36 times; **RSS** is the unadjusted sum across processes.
 - **Intents:** `53608191` — all standard Gateway v10 intents plus `GUILD_MEMBERS` and `MESSAGE_CONTENT` (excluding `GUILD_PRESENCES`).
 - **Cache profiles:**
-  - **`minimal` (default):** Guilds only across Seyfert, Eris (clears guild sub-caches and sets `.limit = 0` on `guildCreate` / `ready`), and Oceanic. `discord.js` does not allow disabling `GuildChannelManager` (~10.8M channels) or `RoleManager` (~10.1M roles), which is the main driver of its 23–27 GB footprint.
-  - **`parity` (`CACHE_PROFILE=parity`):** Guilds + channels + roles + permission overwrites enabled on all four clients. Seyfert stores raw entries in `MemoryAdapter` (`buckets` + hybrid `relationships`) and reads via `valuesRaw()` rather than eagerly hydrating class instances.
+  - **`minimal` (default):** Guilds only across Seyfert, Detritus (`1.0.0-rc.1` from the `beta` dist-tag / `0.16.4` branch, which supports modern Discord API structures including forums, media channels, flags, and role colors), Eris (clears guild sub-caches and sets `.limit = 0` on `guildCreate` / `ready`), and Oceanic. `discord.js` does not allow disabling `GuildChannelManager` (~10.8M channels) or `RoleManager` (~10.1M roles), which is the main driver of its 23–27 GB footprint.
+  - **`parity` (`CACHE_PROFILE=parity`):** Guilds + channels + roles + permission overwrites enabled on all five clients. Seyfert stores raw entries in `MemoryAdapter` (`buckets` + hybrid `relationships`) and reads via `valuesRaw()` rather than eagerly hydrating class instances.
 - **Excluded libraries:**
   - **`discordeno`:** Does not ship a built-in cache by default (requires an external cache plugin or custom proxy), so there is no comparable out-of-the-box gateway cache footprint to measure.
-  - **`detritus-client@0.16.3`:** Unmaintained since 2021; its structure whitelists silently drop post-2021 Discord fields and fall back to a 4-field `ChannelBase` (discarding permission overwrites and channel metadata) on forum and media channels, making parity comparisons unfair.
-- **Transport compression:** All 4 clients negotiated `compress: none`. Production Discord connections typically enable `zlib-stream` or `zstd-stream`, which adds per-shard inflate state and CPU.
+- **Transport compression:** All 5 clients negotiated `compress: none` (explicitly setting `compress: false` on Detritus to match the defaults of the other four). Production Discord connections typically enable `zlib-stream` or `zstd-stream`, which adds per-shard inflate state and CPU.
 - **Scope:** Boot spans 18 waves (`2 workers = 16 shards` every `5s`, matching `max_concurrency=16`) followed by 10 minutes of steady-state replay (`~67k` post-boot events) with zero REST calls and zero forced reconnects.
 
 ## Running It Yourself

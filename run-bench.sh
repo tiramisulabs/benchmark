@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-RUNTIME="${1:?Usage: ./run-bench.sh <node|bun> <seyfert|discord_js|oceanic_js|eris> [shards=288] [spw=8] [trace=./traces/latest] [duration-sec=840] [speed=1.0] [wave-size=2] [wave-interval-ms=5000]}"
+RUNTIME="${1:?Usage: ./run-bench.sh <node|bun> <seyfert|discord_js|oceanic_js|eris|detritus-client> [shards=288] [spw=8] [trace=./traces/latest] [duration-sec=840] [speed=1.0] [wave-size=2] [wave-interval-ms=5000]}"
 LIB="${2:?Missing library name}"
 SHARDS="${3:-288}"
 SPW="${4:-8}"

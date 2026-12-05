@@ -5,6 +5,7 @@
     "": {
       "name": "seyfert-benchmark",
       "dependencies": {
+        "detritus-client": "1.0.0-rc.1",
         "discord.js": "^14.28.1",
         "dotenv": "^17.4.2",
         "eris": "^0.18.0",
@@ -233,6 +234,16 @@
     "deep-is": ["deep-is@0.1.4", "", {}, "sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ=="],
 
     "degenerator": ["degenerator@5.0.1", "", { "dependencies": { "ast-types": "^0.13.4", "escodegen": "^2.1.0", "esprima": "^4.0.1" } }, "sha512-TllpMR/t0M5sqCXfj85i4XaAzxmS5tVA16dqvdkMwGmzI+dXLXnw3J+3Vdv7VKw+ThlTMboK6i9rnZ6Nntj5CQ=="],
+
+    "detritus-client": ["detritus-client@1.0.0-rc.1", "", { "dependencies": { "detritus-client-rest": "^1.0.0-rc.1", "detritus-client-socket": "^1.0.0-rc.1", "detritus-utils": "^1.0.0-rc.1" }, "peerDependencies": { "@discordjs/opus": "^0.11.0", "opusscript": "^0.1.1" }, "optionalPeers": ["@discordjs/opus", "opusscript"] }, "sha512-LnwMnmtWZaeyFOeihut3MbnVcDOWQxszO6LisEROFh4iNx0bLlUbVJYPa3x3gsFeo+o6Qy36JZavaepMPgTTPw=="],
+
+    "detritus-client-rest": ["detritus-client-rest@1.0.0-rc.1", "", { "dependencies": { "detritus-rest": "^1.0.0-rc.1", "detritus-utils": "^1.0.0-rc.1" } }, "sha512-brqfo30K0KppZXx1V0OE3UlXuzza8ZWpje+i7Zlwf/nHvJFf0yt1fy5K7l2j2NK8kcVXdHSCNsWQo2e6ZiX1Mg=="],
+
+    "detritus-client-socket": ["detritus-client-socket@1.0.0-rc.1", "", { "dependencies": { "detritus-utils": "^1.0.0-rc.1", "ws": "^8.23.0" }, "peerDependencies": { "@discordjs/opus": "^0.11.0", "@snazzah/davey": "^0.2.0", "bufferutil": "^4.2.0", "erlpack": "^0.1.4", "libsodium-wrappers": "^0.8.4", "opusscript": "^0.1.1", "sodium-native": "^5.2.2" }, "optionalPeers": ["@discordjs/opus", "@snazzah/davey", "bufferutil", "erlpack", "libsodium-wrappers", "opusscript", "sodium-native"] }, "sha512-ER5uzvIoECoE4nsnSi+49W4FbiPh2iLY4rObdZzcGrtoUN5w9+5dDu7aeiRj/+up1hDCHzyBKwW0y9Ad+wOSLg=="],
+
+    "detritus-rest": ["detritus-rest@1.0.0-rc.1", "", { "dependencies": { "detritus-utils": "^1.0.0-rc.1", "undici": "^8.13.1" } }, "sha512-WFQ8LUZIwJmVXB4UWOSau/5hLmzCCNMvLKhJvnNZv2+amGWWMyvbd1j/ibI8mPVd72XC21iavxgQGsTvC6ijsw=="],
+
+    "detritus-utils": ["detritus-utils@1.0.0-rc.1", "", {}, "sha512-fRYV3hx3v8nuHZvfZDi62A+TwLYpvdvi2CjIO99csIhOPh1P182o+2zG4BvnxyzbNcPpuqAgGqDYr8ub+Bizpw=="],
 
     "discord-api-types": ["discord-api-types@0.38.62", "", {}, "sha512-HaBNBR5/IexJZg4Cvehcvf4jJ1d/0eXkPz0B+qeDTDcgG8t3UAqzRq2Ve9FaJbSbGPHliAAYMEwakSOB0fM79Q=="],
 
@@ -551,6 +562,10 @@
     "chokidar/glob-parent": ["glob-parent@5.1.2", "", { "dependencies": { "is-glob": "^4.0.1" } }, "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow=="],
 
     "clean-regexp/escape-string-regexp": ["escape-string-regexp@1.0.5", "", {}, "sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg=="],
+
+    "detritus-client-socket/ws": ["ws@8.23.1", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA=="],
+
+    "detritus-rest/undici": ["undici@8.14.1", "", {}, "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ=="],
 
     "eris/ws": ["ws@8.21.0", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g=="],
 
