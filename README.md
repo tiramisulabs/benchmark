@@ -28,19 +28,19 @@ All 14 runs (8 minimal + 6 parity; `discord.js` is identical in both profiles be
 
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Seyfert** `6.0.0` | **2.04 GB** | 3.85 GB | **1014 MB** | 2.37 GB | **101.0%** | **12.3 ms** | 1.00× |
-| **Eris** `0.18.0` | 4.02 GB | 5.73 GB | 2.98 GB | 4.32 GB | 135.4% | 67.0 ms | 1.97× |
-| **Oceanic** `1.15.0` | 4.64 GB | 6.54 GB | 3.53 GB | 4.90 GB | 161.4% | 93.0 ms | 2.28× |
-| **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | **11.45×** |
+| **Seyfert** `6.1.0` | **2.05 GB** | **3.86 GB** | **997 MB** | **2.32 GB** | **95.8%** | **12.3 ms** | 1.00× |
+| **Eris** `0.18.0` | 4.02 GB | 5.73 GB | 2.98 GB | 4.32 GB | 135.4% | 67.0 ms | 1.96× |
+| **Oceanic** `1.15.0` | 4.64 GB | 6.54 GB | 3.53 GB | 4.90 GB | 161.4% | 93.0 ms | 2.26× |
+| **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | **11.39×** |
 
 #### Bun 1.4.5
 
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Seyfert** `6.0.0` | **1.92 GB** | 3.40 GB | **762 MB** | 1.96 GB | **76.4%** | **1.02 ms** | 1.00× |
-| **Oceanic** `1.15.0` | 5.02 GB | 6.59 GB | 2.50 GB | 5.08 GB | 136.4% | 8.27 ms | 2.62× |
-| **Eris** `0.18.0` | 5.27 GB | 6.78 GB | 2.66 GB | 5.34 GB | 112.7% | 3.96 ms | 2.75× |
-| **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.1 ms | **13.94×** |
+| **Seyfert** `6.1.0` | **1.84 GB** | **3.31 GB** | **737 MB** | **1.89 GB** | **69.9%** | **1.05 ms** | 1.00× |
+| **Oceanic** `1.15.0` | 5.02 GB | 6.59 GB | 2.50 GB | 5.08 GB | 136.4% | 8.27 ms | 2.73× |
+| **Eris** `0.18.0` | 5.27 GB | 6.78 GB | 2.66 GB | 5.34 GB | 112.7% | 3.96 ms | 2.87× |
+| **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.1 ms | **14.56×** |
 
 ### Same Cache / Parity (`guilds + channels + roles + overwrites`)
 
@@ -50,19 +50,19 @@ Every client retains the same entities that `discord.js` cannot disable (~281k g
 
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Seyfert** `6.0.0` | **17.18 GB** | 18.99 GB | **15.86 GB** | 17.46 GB | 225.6% | 107.2 ms | 1.00× |
-| **Eris** `0.18.0` | 17.32 GB | 19.03 GB | 16.01 GB | 17.51 GB | **213.0%** | **78.5 ms** | 1.01× |
-| **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | 1.36× |
-| **Oceanic** `1.15.0` | 24.30 GB | 26.20 GB | 22.69 GB | 24.48 GB | 272.2% | 161.7 ms | 1.41× |
+| **Seyfert** `6.1.0` | **14.57 GB** | **16.38 GB** | **13.22 GB** | **14.75 GB** | **202.0%** | **44.9 ms** | 1.00× |
+| **Eris** `0.18.0` | 17.32 GB | 19.03 GB | 16.01 GB | 17.51 GB | 213.0% | 78.5 ms | 1.19× |
+| **discord.js** `14.28.1` | 23.33 GB | 25.13 GB | 21.24 GB | 23.61 GB | 375.5% | 185.1 ms | 1.60× |
+| **Oceanic** `1.15.0` | 24.30 GB | 26.20 GB | 22.69 GB | 24.48 GB | 272.2% | 161.7 ms | 1.67× |
 
 #### Bun 1.4.5
 
 | Library | Steady PSS (median) | Steady RSS (median) | Steady Heap (median) | Boot Peak PSS | Boot Peak CPU | Boot Worst Lag p99 | vs Seyfert (PSS) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Eris** `0.18.0` | **22.12 GB** | 23.63 GB | **16.15 GB** | 22.17 GB | **166.1%** | **7.91 ms** | 0.87× |
-| **Seyfert** `6.0.0` | 25.37 GB | 26.85 GB | 17.01 GB | 25.44 GB | 191.9% | 12.2 ms | 1.00× |
-| **Oceanic** `1.15.0` | 26.19 GB | 27.77 GB | 20.53 GB | 26.23 GB | 204.1% | 11.3 ms | 1.03× |
-| **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.1 ms | 1.05× |
+| **Seyfert** `6.1.0` | **15.47 GB** | **16.95 GB** | **11.66 GB** | **15.54 GB** | **158.5%** | **7.32 ms** | 1.00× |
+| **Eris** `0.18.0` | 22.12 GB | 23.63 GB | 16.15 GB | 22.17 GB | 166.1% | 7.91 ms | 1.43× |
+| **Oceanic** `1.15.0` | 26.19 GB | 27.77 GB | 20.53 GB | 26.23 GB | 204.1% | 11.3 ms | 1.69× |
+| **discord.js** `14.28.1` | 26.74 GB | 28.26 GB | 19.73 GB | 26.92 GB | 223.9% | 11.1 ms | 1.73× |
 
 ## Methodology Notes & Caveats
 
@@ -70,7 +70,7 @@ Every client retains the same entities that `discord.js` cannot disable (~281k g
 - **Intents:** `53608191` — all standard Gateway v10 intents plus `GUILD_MEMBERS` and `MESSAGE_CONTENT` (excluding `GUILD_PRESENCES`).
 - **Cache profiles:**
   - **`minimal` (default):** Guilds only across Seyfert, Eris (clears guild sub-caches and sets `.limit = 0` on `guildCreate` / `ready`), and Oceanic. `discord.js` does not allow disabling `GuildChannelManager` (~10.8M channels) or `RoleManager` (~10.1M roles), which is the main driver of its 23–27 GB footprint.
-  - **`parity` (`CACHE_PROFILE=parity`):** Guilds + channels + roles + permission overwrites enabled on all four clients. Seyfert stores raw entries in `MemoryAdapter` (plus relationship sets) and reads via `valuesRaw()` rather than eagerly hydrating class instances. On Bun's JavaScriptCore, non-heap allocator overhead adds ~8 GB over `heapUsed` for Seyfert's 21M+ plain-object entries, while on V8/Node.js Seyfert finishes lowest at 17.18 GB.
+  - **`parity` (`CACHE_PROFILE=parity`):** Guilds + channels + roles + permission overwrites enabled on all four clients. Seyfert stores raw entries in `MemoryAdapter` (`buckets` + hybrid `relationships`) and reads via `valuesRaw()` rather than eagerly hydrating class instances.
 - **Excluded libraries:**
   - **`discordeno`:** Does not ship a built-in cache by default (requires an external cache plugin or custom proxy), so there is no comparable out-of-the-box gateway cache footprint to measure.
   - **`detritus-client@0.16.3`:** Unmaintained since 2021; its structure whitelists silently drop post-2021 Discord fields and fall back to a 4-field `ChannelBase` (discarding permission overwrites and channel metadata) on forum and media channels, making parity comparisons unfair.

@@ -2,6 +2,7 @@
   "node": [
     {
       "library": "seyfert",
+      "cacheProfile": "minimal",
       "runtime": "node",
       "execPath": "/usr/bin/node",
       "totalShards": 288,
@@ -11,42 +12,42 @@
       "waveIntervalMs": 5000,
       "intents": 53608191,
       "reason": "duration_complete",
-      "elapsedMs": 840198,
-      "bootTimeMs": 95081,
-      "allFinishedAtMs": 840197,
+      "elapsedMs": 840206,
+      "bootTimeMs": 95080,
+      "allFinishedAtMs": 840206,
       "crashedWorkers": 0,
       "maxGuildsCached": 281374,
       "boot": {
-        "peakPssBytes": 2545359872,
-        "peakRssBytes": 4478619648,
-        "peakCpuPct": 101,
-        "maxElLagP99Ms": 12.26
+        "peakPssBytes": 2489335808,
+        "peakRssBytes": 4425998336,
+        "peakCpuPct": 95.8,
+        "maxElLagP99Ms": 12.27
       },
       "steady": {
         "samples": 150,
-        "avgPssBytes": 2191690411,
-        "p95PssBytes": 2190195712,
-        "finalPssBytes": 2189372416,
-        "avgRssBytes": 4128846288,
-        "avgHeapUsedBytes": 1064757039,
-        "avgCpuPct": 15.4,
-        "avgElLagP99Ms": 11.34
+        "avgPssBytes": 2201778367,
+        "p95PssBytes": 2201602048,
+        "finalPssBytes": 2201015296,
+        "avgRssBytes": 4142330976,
+        "avgHeapUsedBytes": 1047564226,
+        "avgCpuPct": 15.3,
+        "avgElLagP99Ms": 11.3
       },
       "overall": {
-        "peakPssBytes": 2545359872,
-        "peakRssBytes": 4478619648,
-        "peakHeapUsedBytes": 1170060880,
-        "peakCpuPct": 101,
-        "maxElLagP99Ms": 12.26
+        "peakPssBytes": 2489335808,
+        "peakRssBytes": 4425998336,
+        "peakHeapUsedBytes": 1128850128,
+        "peakCpuPct": 95.8,
+        "maxElLagP99Ms": 12.27
       },
       "replayer": {
-        "uptime_ms": 840223,
+        "uptime_ms": 840234,
         "connected_shards": 288,
         "identified_total": 288,
         "burst_done_shards": 288,
         "finished_shards": 288,
         "events_sent": 349040,
-        "bytes_sent": 9192254800,
+        "bytes_sent": 9192254530,
         "resumes_total": 0,
         "invalid_sessions": 0,
         "zombie_timeouts": 0,
@@ -55,8 +56,7 @@
         "compress_modes": {
           "none": 288
         }
-      },
-      "cacheProfile": "minimal"
+      }
     },
     {
       "library": "eris",
@@ -236,6 +236,7 @@
   "bun": [
     {
       "library": "seyfert",
+      "cacheProfile": "minimal",
       "runtime": "bun",
       "execPath": "/root/.bun/bin/bun",
       "totalShards": 288,
@@ -245,42 +246,42 @@
       "waveIntervalMs": 5000,
       "intents": 53608191,
       "reason": "duration_complete",
-      "elapsedMs": 840150,
-      "bootTimeMs": 95092,
-      "allFinishedAtMs": 840150,
+      "elapsedMs": 840148,
+      "bootTimeMs": 95087,
+      "allFinishedAtMs": 840148,
       "crashedWorkers": 0,
       "maxGuildsCached": 281374,
       "boot": {
-        "peakPssBytes": 2102292480,
-        "peakRssBytes": 3688132608,
-        "peakCpuPct": 76.4,
-        "maxElLagP99Ms": 1.02
+        "peakPssBytes": 2025717760,
+        "peakRssBytes": 3604697088,
+        "peakCpuPct": 69.9,
+        "maxElLagP99Ms": 1.05
       },
       "steady": {
         "samples": 150,
-        "avgPssBytes": 2060075431,
-        "p95PssBytes": 2080707584,
-        "finalPssBytes": 2057573376,
-        "avgRssBytes": 3649887628,
-        "avgHeapUsedBytes": 802782287,
-        "avgCpuPct": 18.1,
+        "avgPssBytes": 1974080082,
+        "p95PssBytes": 1995449344,
+        "finalPssBytes": 1971346432,
+        "avgRssBytes": 3557083846,
+        "avgHeapUsedBytes": 777350592,
+        "avgCpuPct": 17.9,
         "avgElLagP99Ms": 0.81
       },
       "overall": {
-        "peakPssBytes": 2102292480,
-        "peakRssBytes": 3688132608,
-        "peakHeapUsedBytes": 844877711,
-        "peakCpuPct": 76.4,
-        "maxElLagP99Ms": 1.02
+        "peakPssBytes": 2025717760,
+        "peakRssBytes": 3604697088,
+        "peakHeapUsedBytes": 826233452,
+        "peakCpuPct": 69.9,
+        "maxElLagP99Ms": 1.05
       },
       "replayer": {
-        "uptime_ms": 840166,
+        "uptime_ms": 840162,
         "connected_shards": 288,
         "identified_total": 288,
         "burst_done_shards": 288,
         "finished_shards": 288,
         "events_sent": 349040,
-        "bytes_sent": 9192254566,
+        "bytes_sent": 9192254710,
         "resumes_total": 0,
         "invalid_sessions": 0,
         "zombie_timeouts": 0,
@@ -289,8 +290,7 @@
         "compress_modes": {
           "none": 288
         }
-      },
-      "cacheProfile": "minimal"
+      }
     },
     {
       "library": "eris",
@@ -481,42 +481,42 @@
         "waveIntervalMs": 5000,
         "intents": 53608191,
         "reason": "duration_complete",
-        "elapsedMs": 840323,
-        "bootTimeMs": 95206,
-        "allFinishedAtMs": 840323,
+        "elapsedMs": 840304,
+        "bootTimeMs": 95196,
+        "allFinishedAtMs": 840303,
         "crashedWorkers": 0,
         "maxGuildsCached": 281374,
         "boot": {
-          "peakPssBytes": 18747667456,
-          "peakRssBytes": 20682022912,
-          "peakCpuPct": 225.6,
-          "maxElLagP99Ms": 107.22
+          "peakPssBytes": 15837440000,
+          "peakRssBytes": 17773043712,
+          "peakCpuPct": 202,
+          "maxElLagP99Ms": 44.89
         },
         "steady": {
           "samples": 150,
-          "avgPssBytes": 18448889317,
-          "p95PssBytes": 18452105216,
-          "finalPssBytes": 18452074496,
-          "avgRssBytes": 20387254490,
-          "avgHeapUsedBytes": 17033614995,
-          "avgCpuPct": 16.2,
-          "avgElLagP99Ms": 11.31
+          "avgPssBytes": 15645001448,
+          "p95PssBytes": 15650991104,
+          "finalPssBytes": 15651011584,
+          "avgRssBytes": 17584604829,
+          "avgHeapUsedBytes": 14199769474,
+          "avgCpuPct": 15.8,
+          "avgElLagP99Ms": 11.33
         },
         "overall": {
-          "peakPssBytes": 18747667456,
-          "peakRssBytes": 20682022912,
-          "peakHeapUsedBytes": 17219908088,
-          "peakCpuPct": 225.6,
-          "maxElLagP99Ms": 107.22
+          "peakPssBytes": 15837440000,
+          "peakRssBytes": 17773043712,
+          "peakHeapUsedBytes": 14297841592,
+          "peakCpuPct": 202,
+          "maxElLagP99Ms": 44.89
         },
         "replayer": {
-          "uptime_ms": 840351,
+          "uptime_ms": 840330,
           "connected_shards": 288,
           "identified_total": 288,
           "burst_done_shards": 288,
           "finished_shards": 288,
           "events_sent": 349040,
-          "bytes_sent": 9192254710,
+          "bytes_sent": 9192254764,
           "resumes_total": 0,
           "invalid_sessions": 0,
           "zombie_timeouts": 0,
@@ -715,42 +715,42 @@
         "waveIntervalMs": 5000,
         "intents": 53608191,
         "reason": "duration_complete",
-        "elapsedMs": 840316,
-        "bootTimeMs": 95267,
-        "allFinishedAtMs": 840315,
+        "elapsedMs": 840244,
+        "bootTimeMs": 95199,
+        "allFinishedAtMs": 840244,
         "crashedWorkers": 0,
         "maxGuildsCached": 281374,
         "boot": {
-          "peakPssBytes": 27319072768,
-          "peakRssBytes": 28906393600,
-          "peakCpuPct": 191.9,
-          "maxElLagP99Ms": 12.24
+          "peakPssBytes": 16684162048,
+          "peakRssBytes": 18265772032,
+          "peakCpuPct": 158.5,
+          "maxElLagP99Ms": 7.32
         },
         "steady": {
           "samples": 150,
-          "avgPssBytes": 27239749359,
-          "p95PssBytes": 27258051584,
-          "finalPssBytes": 27234796544,
-          "avgRssBytes": 28830230118,
-          "avgHeapUsedBytes": 18271194099,
-          "avgCpuPct": 25.4,
-          "avgElLagP99Ms": 0.81
+          "avgPssBytes": 16612947545,
+          "p95PssBytes": 16631244800,
+          "finalPssBytes": 16602431488,
+          "avgRssBytes": 18197744599,
+          "avgHeapUsedBytes": 12525789973,
+          "avgCpuPct": 21.8,
+          "avgElLagP99Ms": 0.82
         },
         "overall": {
-          "peakPssBytes": 27319072768,
-          "peakRssBytes": 28906393600,
-          "peakHeapUsedBytes": 18340774318,
-          "peakCpuPct": 191.9,
-          "maxElLagP99Ms": 12.24
+          "peakPssBytes": 16684162048,
+          "peakRssBytes": 18265772032,
+          "peakHeapUsedBytes": 12587923435,
+          "peakCpuPct": 158.5,
+          "maxElLagP99Ms": 7.32
         },
         "replayer": {
-          "uptime_ms": 840331,
+          "uptime_ms": 840259,
           "connected_shards": 288,
           "identified_total": 288,
           "burst_done_shards": 288,
           "finished_shards": 288,
           "events_sent": 349040,
-          "bytes_sent": 9192254638,
+          "bytes_sent": 9192254710,
           "resumes_total": 0,
           "invalid_sessions": 0,
           "zombie_timeouts": 0,
