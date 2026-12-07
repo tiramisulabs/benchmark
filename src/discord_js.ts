@@ -1,19 +1,19 @@
+import 'dotenv/config';
 import { Options, Client } from 'discord.js';
-const [, , intents] = process.argv;
+import { emitMemoryUsage, readWorkerConfig } from './worker-env.js';
 
-console.log('Connecting with', intents);
+const cfg = readWorkerConfig();
+emitMemoryUsage(cfg.workerId, 0);
 
-sendMemoryUsage();
-
-const token = process.env.TOKEN;
-if (!token) {
-    console.error('No token provided');
-    process.exit(1);
-}
+const shards = Array.from(
+    { length: cfg.shardEnd - cfg.shardStart },
+    (_, i) => cfg.shardStart + i
+);
 
 const client = new Client({
-    shardCount: 32,
-    intents: Number(intents),
+    shards,
+    shardCount: cfg.totalShards,
+    intents: cfg.intents,
     makeCache: Options.cacheWithLimits({
         ApplicationCommandManager: 0,
         AutoModerationRuleManager: 0,
@@ -43,19 +43,13 @@ const client = new Client({
     })
 });
 
-void client.login(token);
+client.on('error', () => {
+    //
+});
+
+void client.login(cfg.token);
 
 setInterval(() => {
-    sendMemoryUsage();
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    [...client.guilds.cache.values()];
+    const guilds = [...client.guilds.cache.values()];
+    emitMemoryUsage(cfg.workerId, guilds.length);
 }, 5e3);
-
-function sendMemoryUsage() {
-    const usage = process.memoryUsage();
-    console.log({
-        heapUsed: usage.heapUsed,
-        rss: usage.rss,
-        heapTotal: usage.heapTotal
-    });
-}
