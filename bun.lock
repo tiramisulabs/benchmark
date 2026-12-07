@@ -10,7 +10,7 @@
         "dotenv": "^17.4.2",
         "eris": "^0.18.0",
         "oceanic.js": "^1.15.0",
-        "seyfert": "^6.0.0",
+        "seyfert": "^6.1.0",
       },
       "devDependencies": {
         "@marcrock22/eslint": "github:marcrock22/eslintcf",
@@ -449,7 +449,7 @@
 
     "semver": ["semver@7.7.2", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA=="],
 
-    "seyfert": ["seyfert@6.0.0", "", {}, "sha512-HJ9VdiAzKqJ9j0dmM49gDjCphRaLXibrJ6+/3dE/nveFHm2RwpQYoBwsZp/ChW0LjFXrgHVOWuoKvru4NAjrrg=="],
+    "seyfert": ["seyfert@6.1.0", "", {}, "sha512-piSGeXs9kiSBSOBrVPbMgLmVSfibA7BMfagRZwH8oLIX5YURUpmLDW9F/AJYhduv/mhlfPzTo1o+gS1nGCJcTg=="],
 
     "shebang-command": ["shebang-command@2.0.0", "", { "dependencies": { "shebang-regex": "^3.0.0" } }, "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA=="],
 
