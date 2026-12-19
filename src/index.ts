@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { spawn, type ChildProcess } from 'node:child_process';
-import { createWriteStream, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { accessSync, constants as fsConstants, createWriteStream, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 interface WorkerReport {
@@ -73,7 +73,32 @@ const runtime: 'bun' | 'deno' | 'node' = typeof Bun !== 'undefined'
         ? 'deno'
         : 'node';
 
-const resultsDir = join(process.cwd(), 'results', runtime);
+function isExecutableFile(filePath: string): boolean {
+    try {
+        if (!statSync(filePath).isFile()) return false;
+        accessSync(filePath, fsConstants.X_OK);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+const configuredWorkerBin = process.env.WORKER_BIN?.trim()
+    ? resolve(process.cwd(), process.env.WORKER_BIN.trim())
+    : null;
+const distTargetPath = join(process.cwd(), 'dist', libraryFile);
+const directWorkerBin = configuredWorkerBin
+    ?? (!libraryFile.endsWith('.js') && isExecutableFile(distTargetPath) ? distTargetPath : null);
+if (configuredWorkerBin && !isExecutableFile(configuredWorkerBin)) {
+    console.error(`WORKER_BIN is not an executable file: ${configuredWorkerBin}`);
+    process.exit(1);
+}
+
+const runtimeLabel = process.env.RUNTIME_LABEL?.trim() || runtime;
+const resultsBase = process.env.RESULTS_DIR?.trim();
+const resultsDir = resultsBase
+    ? resolve(process.cwd(), process.env.RUNTIME_LABEL?.trim() ? join(resultsBase, runtimeLabel) : resultsBase)
+    : join(process.cwd(), 'results', runtimeLabel);
 mkdirSync(resultsDir, { recursive: true });
 const cacheProfile = process.env.CACHE_PROFILE === "parity" ? "parity" : "minimal";
 const tag = cacheProfile === "parity"
@@ -204,12 +229,15 @@ const startWall = Date.now();
 let shuttingDown = false;
 
 function spawnWorker(workerId: number, shardStart: number, shardEnd: number): void {
-    const scriptPath = join(process.cwd(), 'dist', libraryFile);
-    const args = runtime === 'deno'
-        ? ['run', '-A', scriptPath, String(intents), String(shardStart), String(shardEnd), String(totalShards), String(workerId)]
-        : [scriptPath, String(intents), String(shardStart), String(shardEnd), String(totalShards), String(workerId)];
+    const workerArgs = [String(intents), String(shardStart), String(shardEnd), String(totalShards), String(workerId)];
+    const spawnCmd = directWorkerBin ?? process.execPath;
+    const args = directWorkerBin
+        ? workerArgs
+        : runtime === 'deno'
+            ? ['run', '-A', distTargetPath, ...workerArgs]
+            : [distTargetPath, ...workerArgs];
 
-    const child = spawn(process.execPath, args, {
+    const child = spawn(spawnCmd, args, {
         stdio: ['ignore', 'pipe', 'pipe'],
         env: {
             ...process.env,
@@ -295,8 +323,10 @@ async function shutdown(reason: string): Promise<void> {
     const summary = {
         library,
         cacheProfile,
-        runtime,
+        runtime: runtimeLabel,
         execPath: process.execPath,
+        workerExecPath: directWorkerBin ?? process.execPath,
+        workerMode: directWorkerBin ? 'binary' : 'script',
         totalShards,
         shardsPerWorker,
         workerCount,
@@ -347,7 +377,7 @@ process.on('SIGTERM', () => void shutdown('SIGTERM'));
 
 async function main(): Promise<void> {
     console.log(
-        `bench: starting ${library} on ${runtime} (${process.execPath}) | shards=${totalShards} (${workerCount} workers x ${shardsPerWorker}) wave=${waveSize}/${waveIntervalMs}ms intents=${intents} duration=${durationSec}s`
+        `bench: starting ${library} on ${runtimeLabel} (orch=${process.execPath} worker=${directWorkerBin ?? distTargetPath}) | shards=${totalShards} (${workerCount} workers x ${shardsPerWorker}) wave=${waveSize}/${waveIntervalMs}ms intents=${intents} duration=${durationSec}s out=${resultsDir}`
     );
 
     const sampler = setInterval(async () => {
@@ -461,7 +491,7 @@ async function main(): Promise<void> {
 
         const remSec = Math.max(0, Math.round(durationSec - elapsedMs / 1000));
         console.log(
-            `[${library}/${runtime} ${inSteady ? 'STEADY' : 'BOOT'} -${remSec}s] w=${aliveWorkers}/${workerCount} pss=${fmtMB(procPss)} rss=${fmtMB(procRss)} heap=${fmtMB(heapUsed)} cpu=${totalCpuPct.toFixed(0)}% lag99=${avgLagP99Ms.toFixed(1)}ms(max ${worstLagP99Ms.toFixed(0)}ms) guilds=${guilds} rep=${repStats ? `conn:${repStats.connected_shards} burst:${repStats.burst_done_shards}/${totalShards} fin:${repStats.finished_shards} ev:${repStats.events_sent} res:${repStats.resumes_total} zomb:${repStats.zombie_timeouts}` : 'n/a'}`
+            `[${library}/${runtimeLabel} ${inSteady ? 'STEADY' : 'BOOT'} -${remSec}s] w=${aliveWorkers}/${workerCount} pss=${fmtMB(procPss)} rss=${fmtMB(procRss)} heap=${fmtMB(heapUsed)} cpu=${totalCpuPct.toFixed(0)}% lag99=${avgLagP99Ms.toFixed(1)}ms(max ${worstLagP99Ms.toFixed(0)}ms) guilds=${guilds} rep=${repStats ? `conn:${repStats.connected_shards} burst:${repStats.burst_done_shards}/${totalShards} fin:${repStats.finished_shards} ev:${repStats.events_sent} res:${repStats.resumes_total} zomb:${repStats.zombie_timeouts}` : 'n/a'}`
         );
 
         if (stopOnFinish && allFinishedAtMs !== null && elapsedMs - allFinishedAtMs >= 10_000) {

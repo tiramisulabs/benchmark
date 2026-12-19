@@ -590,6 +590,8 @@
         "cacheProfile": "parity",
         "runtime": "node",
         "execPath": "/usr/bin/node",
+        "workerExecPath": "/usr/bin/node",
+        "workerMode": "script",
         "totalShards": 288,
         "shardsPerWorker": 8,
         "workerCount": 36,
@@ -597,42 +599,42 @@
         "waveIntervalMs": 5000,
         "intents": 53608191,
         "reason": "duration_complete",
-        "elapsedMs": 840304,
-        "bootTimeMs": 95196,
-        "allFinishedAtMs": 840303,
+        "elapsedMs": 840312,
+        "bootTimeMs": 95199,
+        "allFinishedAtMs": 840312,
         "crashedWorkers": 0,
         "maxGuildsCached": 281374,
         "boot": {
-          "peakPssBytes": 15837440000,
-          "peakRssBytes": 17773043712,
-          "peakCpuPct": 202,
-          "maxElLagP99Ms": 44.89
+          "peakPssBytes": 15800325120,
+          "peakRssBytes": 17719750656,
+          "peakCpuPct": 223.5,
+          "maxElLagP99Ms": 43.22
         },
         "steady": {
           "samples": 150,
-          "avgPssBytes": 15645001448,
-          "p95PssBytes": 15650991104,
-          "finalPssBytes": 15651011584,
-          "avgRssBytes": 17584604829,
-          "avgHeapUsedBytes": 14199769474,
+          "avgPssBytes": 15604274244,
+          "p95PssBytes": 15611484160,
+          "finalPssBytes": 15611512832,
+          "avgRssBytes": 17527579088,
+          "avgHeapUsedBytes": 14213214242,
           "avgCpuPct": 15.8,
-          "avgElLagP99Ms": 11.33
+          "avgElLagP99Ms": 11.34
         },
         "overall": {
-          "peakPssBytes": 15837440000,
-          "peakRssBytes": 17773043712,
-          "peakHeapUsedBytes": 14297841592,
-          "peakCpuPct": 202,
-          "maxElLagP99Ms": 44.89
+          "peakPssBytes": 15800325120,
+          "peakRssBytes": 17719750656,
+          "peakHeapUsedBytes": 14331625728,
+          "peakCpuPct": 223.5,
+          "maxElLagP99Ms": 43.22
         },
         "replayer": {
-          "uptime_ms": 840330,
+          "uptime_ms": 840339,
           "connected_shards": 288,
           "identified_total": 288,
           "burst_done_shards": 288,
           "finished_shards": 288,
           "events_sent": 349040,
-          "bytes_sent": 9192254764,
+          "bytes_sent": 9192254494,
           "resumes_total": 0,
           "invalid_sessions": 0,
           "zombie_timeouts": 0,
@@ -882,6 +884,8 @@
         "cacheProfile": "parity",
         "runtime": "bun",
         "execPath": "/root/.bun/bin/bun",
+        "workerExecPath": "/root/.bun/bin/bun",
+        "workerMode": "script",
         "totalShards": 288,
         "shardsPerWorker": 8,
         "workerCount": 36,
@@ -889,42 +893,42 @@
         "waveIntervalMs": 5000,
         "intents": 53608191,
         "reason": "duration_complete",
-        "elapsedMs": 840244,
-        "bootTimeMs": 95199,
-        "allFinishedAtMs": 840244,
+        "elapsedMs": 840275,
+        "bootTimeMs": 95208,
+        "allFinishedAtMs": 840275,
         "crashedWorkers": 0,
         "maxGuildsCached": 281374,
         "boot": {
-          "peakPssBytes": 16684162048,
-          "peakRssBytes": 18265772032,
-          "peakCpuPct": 158.5,
-          "maxElLagP99Ms": 7.32
+          "peakPssBytes": 16660861952,
+          "peakRssBytes": 18215718912,
+          "peakCpuPct": 155.3,
+          "maxElLagP99Ms": 7.71
         },
         "steady": {
           "samples": 150,
-          "avgPssBytes": 16612947545,
-          "p95PssBytes": 16631244800,
-          "finalPssBytes": 16602431488,
-          "avgRssBytes": 18197744599,
-          "avgHeapUsedBytes": 12525789973,
-          "avgCpuPct": 21.8,
+          "avgPssBytes": 16568055446,
+          "p95PssBytes": 16583633920,
+          "finalPssBytes": 16559441920,
+          "avgRssBytes": 18126516470,
+          "avgHeapUsedBytes": 12533676310,
+          "avgCpuPct": 22.1,
           "avgElLagP99Ms": 0.82
         },
         "overall": {
-          "peakPssBytes": 16684162048,
-          "peakRssBytes": 18265772032,
-          "peakHeapUsedBytes": 12587923435,
-          "peakCpuPct": 158.5,
-          "maxElLagP99Ms": 7.32
+          "peakPssBytes": 16660861952,
+          "peakRssBytes": 18215718912,
+          "peakHeapUsedBytes": 12617478865,
+          "peakCpuPct": 155.3,
+          "maxElLagP99Ms": 7.71
         },
         "replayer": {
-          "uptime_ms": 840259,
+          "uptime_ms": 840293,
           "connected_shards": 288,
           "identified_total": 288,
           "burst_done_shards": 288,
           "finished_shards": 288,
           "events_sent": 349040,
-          "bytes_sent": 9192254710,
+          "bytes_sent": 9192254854,
           "resumes_total": 0,
           "invalid_sessions": 0,
           "zombie_timeouts": 0,
@@ -1167,6 +1171,192 @@
         },
         "cacheProfile": "parity"
       }
+    ],
+    "bun-1.5-aot": [
+      {
+        "library": "seyfert",
+        "cacheProfile": "parity",
+        "runtime": "bun-1.5-aot",
+        "execPath": "/tmp/bun-1.5.0/bun",
+        "workerExecPath": "/root/discord-bench/benchmark-fixed/dist/seyfert-aot",
+        "workerMode": "binary",
+        "totalShards": 288,
+        "shardsPerWorker": 8,
+        "workerCount": 36,
+        "waveSize": 2,
+        "waveIntervalMs": 5000,
+        "intents": 53608191,
+        "reason": "duration_complete",
+        "elapsedMs": 840188,
+        "bootTimeMs": 95158,
+        "allFinishedAtMs": 840187,
+        "crashedWorkers": 0,
+        "maxGuildsCached": 281374,
+        "boot": {
+          "peakPssBytes": 14281852928,
+          "peakRssBytes": 15457021952,
+          "peakCpuPct": 105,
+          "maxElLagP99Ms": 14.16
+        },
+        "steady": {
+          "samples": 150,
+          "avgPssBytes": 14274048430,
+          "p95PssBytes": 14283575296,
+          "finalPssBytes": 14263121920,
+          "avgRssBytes": 15451969399,
+          "avgHeapUsedBytes": 11106657180,
+          "avgCpuPct": 15.8,
+          "avgElLagP99Ms": 10.81
+        },
+        "overall": {
+          "peakPssBytes": 14290933760,
+          "peakRssBytes": 15470718976,
+          "peakHeapUsedBytes": 11126206733,
+          "peakCpuPct": 105,
+          "maxElLagP99Ms": 14.16
+        },
+        "replayer": {
+          "uptime_ms": 840201,
+          "connected_shards": 288,
+          "identified_total": 288,
+          "burst_done_shards": 288,
+          "finished_shards": 288,
+          "events_sent": 349040,
+          "bytes_sent": 9192254674,
+          "resumes_total": 0,
+          "invalid_sessions": 0,
+          "zombie_timeouts": 0,
+          "unexpected_rest": 0,
+          "op8_requests": 0,
+          "compress_modes": {
+            "none": 288
+          }
+        }
+      }
     ]
-  }
+  },
+  "bun-1.5-aot": [
+    {
+      "library": "seyfert",
+      "cacheProfile": "minimal",
+      "runtime": "bun-1.5-aot",
+      "execPath": "/tmp/bun-1.5.0/bun",
+      "workerExecPath": "/root/discord-bench/benchmark-aot/dist/seyfert-aot",
+      "workerMode": "binary",
+      "totalShards": 288,
+      "shardsPerWorker": 8,
+      "workerCount": 36,
+      "waveSize": 2,
+      "waveIntervalMs": 5000,
+      "intents": 53608191,
+      "reason": "duration_complete",
+      "elapsedMs": 840086,
+      "bootTimeMs": 95046,
+      "allFinishedAtMs": 840086,
+      "crashedWorkers": 0,
+      "maxGuildsCached": 281374,
+      "boot": {
+        "peakPssBytes": 1278354432,
+        "peakRssBytes": 2454675456,
+        "peakCpuPct": 46.2,
+        "maxElLagP99Ms": 10.86
+      },
+      "steady": {
+        "samples": 150,
+        "avgPssBytes": 1288326007,
+        "p95PssBytes": 1293123584,
+        "finalPssBytes": 1290887168,
+        "avgRssBytes": 2467201324,
+        "avgHeapUsedBytes": 602978609,
+        "avgCpuPct": 13,
+        "avgElLagP99Ms": 10.8
+      },
+      "overall": {
+        "peakPssBytes": 1295607808,
+        "peakRssBytes": 2475044864,
+        "peakHeapUsedBytes": 604923761,
+        "peakCpuPct": 46.2,
+        "maxElLagP99Ms": 10.9
+      },
+      "replayer": {
+        "uptime_ms": 840098,
+        "connected_shards": 288,
+        "identified_total": 288,
+        "burst_done_shards": 288,
+        "finished_shards": 288,
+        "events_sent": 349040,
+        "bytes_sent": 9192254494,
+        "resumes_total": 0,
+        "invalid_sessions": 0,
+        "zombie_timeouts": 0,
+        "unexpected_rest": 0,
+        "op8_requests": 0,
+        "compress_modes": {
+          "none": 288
+        }
+      }
+    }
+  ],
+  "bun-1.5": [
+    {
+      "library": "seyfert",
+      "cacheProfile": "minimal",
+      "runtime": "bun-1.5",
+      "execPath": "/tmp/bun-1.5.0/bun",
+      "workerExecPath": "/tmp/bun-1.5.0/bun",
+      "workerMode": "script",
+      "totalShards": 288,
+      "shardsPerWorker": 8,
+      "workerCount": 36,
+      "waveSize": 2,
+      "waveIntervalMs": 5000,
+      "intents": 53608191,
+      "reason": "duration_complete",
+      "elapsedMs": 840140,
+      "bootTimeMs": 95085,
+      "allFinishedAtMs": 840140,
+      "crashedWorkers": 0,
+      "maxGuildsCached": 281374,
+      "boot": {
+        "peakPssBytes": 1938019328,
+        "peakRssBytes": 3231481856,
+        "peakCpuPct": 61.8,
+        "maxElLagP99Ms": 11.12
+      },
+      "steady": {
+        "samples": 150,
+        "avgPssBytes": 1898346202,
+        "p95PssBytes": 1927803904,
+        "finalPssBytes": 1897640960,
+        "avgRssBytes": 3202164163,
+        "avgHeapUsedBytes": 784589328,
+        "avgCpuPct": 13.9,
+        "avgElLagP99Ms": 10.8
+      },
+      "overall": {
+        "peakPssBytes": 1938019328,
+        "peakRssBytes": 3231481856,
+        "peakHeapUsedBytes": 833206675,
+        "peakCpuPct": 61.8,
+        "maxElLagP99Ms": 11.12
+      },
+      "replayer": {
+        "uptime_ms": 840153,
+        "connected_shards": 288,
+        "identified_total": 288,
+        "burst_done_shards": 288,
+        "finished_shards": 288,
+        "events_sent": 349040,
+        "bytes_sent": 9192254764,
+        "resumes_total": 0,
+        "invalid_sessions": 0,
+        "zombie_timeouts": 0,
+        "unexpected_rest": 0,
+        "op8_requests": 0,
+        "compress_modes": {
+          "none": 288
+        }
+      }
+    }
+  ]
 }
